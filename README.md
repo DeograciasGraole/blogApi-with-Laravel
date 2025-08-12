@@ -1,61 +1,89 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📝 Blog API with Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple and powerful **Blog API** built using **Laravel**, supporting **authentication**, **likes**, and **comments** 🚀
 
-## About Laravel
+## ✨ Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-   🔐 **User Authentication** – Login & logout securely
+-   📝 **Posts Management** – CRUD operations for blog posts
+-   ❤️ **Like Posts** – Users can like/unlike posts
+-   💬 **Comments** – Users can comment on posts
+-   📡 **RESTful API** – Ready for integration with frontend or mobile apps
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   **Laravel** ⚡ (Backend framework)
+-   **SQLite** 🗄️ (Database)
+-   **Sanctum** 🔑 (API Authentication)
 
-## Learning Laravel
+## 🚀 Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+# 1️⃣ Clone the repository
+git clone https://github.com/DsGe/blogApi-with-Laravel.git
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+# 2️⃣ Navigate into the project folder
+cd blogApi-with-Laravel
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# 3️⃣ Install dependencies
+composer install
 
-## Laravel Sponsors
+# 4️⃣ Set up environment file
+cp .env.example .env
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 5️⃣ Generate application key
+php artisan key:generate
 
-### Premium Partners
+# 6️⃣ Configure your database in .env
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 7️⃣ Run migrations
+php artisan migrate
 
-## Contributing
+# 8️⃣ Serve the application
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Authorization: Bearer YOUR_TOKEN
+📌 API Endpoints
 
-## Code of Conduct
+## 📌 API Endpoints
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 🔐 Auth Routes
 
-## Security Vulnerabilities
+POST `/api/login` – Login user  
+POST `/api/logout` – Logout user
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+### 📝 Post Routes
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+GET `/api/posts` – List all posts  
+GET `/api/posts/{id}` – Show a single post  
+POST `/api/posts` – Create a post _(auth required)_  
+PUT `/api/posts/{id}` – Update a post _(auth required)_  
+DELETE `/api/posts/{id}` – Delete a post _(auth required)_
+
+---
+
+### ❤️ Like Routes
+
+GET `/api/posts/{id}/likes` – List likes on a post  
+POST `/api/posts/{id}/likes` – Like a post _(auth required)_  
+PUT `/api/posts/{id}/likes/{like}` – Update a like _(auth required)_  
+DELETE `/api/posts/{id}/likes/{like}` – Unlike a post _(auth required)_
+
+---
+
+### 💬 Comment Routes
+
+GET `/api/posts/{id}/comments` – List comments on a post  
+POST `/api/posts/{id}/comments` – Add comment to a post _(auth required)_  
+GET `/api/posts/{id}/comments/{comment}` – View a single comment  
+PUT `/api/posts/{id}/comments/{comment}` – Update a comment _(auth required)_  
+DELETE `/api/posts/{id}/comments/{comment}` – Delete a comment _(auth required)_
+
+---
+
+### 👤 User Route
+
+GET `/api/user` – Get authenticated user info _(auth required)_
